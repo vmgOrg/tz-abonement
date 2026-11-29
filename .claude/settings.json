@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git commit*)",
+      "PowerShell(git commit*)",
+      "Bash(git merge*)",
+      "PowerShell(git merge*)",
+      "Bash(git rebase*)",
+      "PowerShell(git rebase*)",
+      "Bash(git push*)",
+      "PowerShell(git push*)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "PowerShell(git push --force*)",
+      "Bash(git push -f*)",
+      "PowerShell(git push -f*)",
+      "Bash(git push origin main*)",
+      "PowerShell(git push origin main*)",
+      "Edit(sources/**)"
+    ]
+  }
+}
