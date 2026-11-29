@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# pre-commit (Git for Windows): проверка добавляемых в индекс строк.
+# 1) Пробельные ошибки: git diff --cached --check.
+# 2) Случайные персональные данные (email, телефоны) в добавляемых строках —
+#    реальные данные читателей в репозиторий не копируются (CLAUDE.md,
+#    правила по персональным данным).
+# При находке — печатает найденное и выходит с кодом 1; иначе — 0.
+# Ложное срабатывание можно обойти: git commit --no-verify.
+
+# 1) Пробельные ошибки.
+if ! git diff --cached --check; then
+  exit 1
+fi
+
+# Добавленные строки (без заголовков +++ файла).
+added="$(git diff --cached --unified=0 | grep -E '^\+' | grep -vE '^\+\+\+')"
+[ -z "$added" ] && exit 0
+
+email_re='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+phone_re='(^|[^0-9])(8|7)([ ()-]*[0-9]){9,}([^0-9]|$)'
+
+emails="$(printf '%s\n' "$added" | grep -oE "$email_re" || true)"
+phones="$(printf '%s\n' "$added" | grep -oE "$phone_re" || true)"
+
+found=""
+[ -n "$emails" ] && found="${found}
+Email:
+$emails"
+[ -n "$phones" ] && found="${found}
+Телефоны:
+$phones"
+
+if [ -n "$found" ]; then
+  echo "pre-commit: в добавляемых строках найдены возможные персональные данные:"
+  printf '%s\n' "$found"
+  echo ""
+  echo "Реальные данные читателей в репозиторий не копируются (CLAUDE.md)."
+  echo "Если это ложное срабатывание — поправьте текст или: git commit --no-verify."
+  exit 1
+fi
+
+exit 0
