@@ -1,6 +1,7 @@
 ---
 name: check-trace
 description: Проверяет трассируемость требований раздела 4 ТЗ (tz/04-*.md) скриптом tools/check_trace.py. Применять, когда в ветке меняются требования раздела 4 и перед слиянием.
+allowed-tools: Bash(python tools/check_trace.py*)
 ---
 
 !`python tools/check_trace.py`
