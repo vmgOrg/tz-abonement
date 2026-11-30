@@ -1,6 +1,9 @@
 # Общая зона: ведущий аналитик и обе команды аналитиков
 * @GrigoryevV @vmgOrg/func-analysts @vmgOrg/sec-analysts
 
+# Гит-хуки команды (.githooks) — правки одобряет только ведущий аналитик
+/.githooks/ @GrigoryevV
+
 # Раздел 4.2 — зона Анны и команды func-analysts
 /tz/04-2-functions.md @vmgOrg/func-analysts @GrigoryevV
 
